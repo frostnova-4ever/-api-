@@ -1,0 +1,16 @@
+# 测试目录
+test/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 日志文件
+*.log
+mimo/recorded_requests/
+mimo/mimo_proxy.log
+minimax/minimax_proxy.log
+
+# 其他
+*.html
