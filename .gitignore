@@ -1,5 +1,4 @@
-# 测试目录
-test/
+# 测试脚本纳入版本管理（test/ 不再忽略）
 
 # Python 缓存
 __pycache__/
@@ -22,6 +21,8 @@ minimax/config.txt
 
 # 其他
 *.html
+# MiMo 平台接口文档快照需要归档
+!mimo/*.html
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

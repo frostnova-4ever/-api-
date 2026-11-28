@@ -1,0 +1,55 @@
+=== MiMo_OpenAI OpenAI 格式分析 ===
+
+--- 第一个 chunk 完整 JSON ---
+{
+  "id": "cbdbbe95bea14cf1903fc316f443107f",
+  "choices": [
+    {
+      "delta": {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": null,
+        "reasoning_content": null
+      },
+      "finish_reason": null,
+      "index": 0
+    }
+  ],
+  "created": 1779887051,
+  "model": "mimo-v2.5-pro",
+  "object": "chat.completion.chunk"
+}
+
+--- 最后一个 chunk 完整 JSON ---
+{
+  "id": "cbdbbe95bea14cf1903fc316f443107f",
+  "choices": [],
+  "created": 1779887053,
+  "model": "mimo-v2.5-pro",
+  "object": "chat.completion.chunk",
+  "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 261,
+    "total_tokens": 295,
+    "completion_tokens_details": {
+      "reasoning_tokens": 25
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  }
+}
+
+--- 统计 ---
+  总 chunk 数: 28
+  顶层 keys: ['choices', 'created', 'id', 'model', 'object', 'usage']
+  delta keys: ['content', 'reasoning_content', 'role', 'tool_calls']
+  finish_reason: None
+  有 reasoning_content 字段: True
+  有推理文本: True
+  推理长度: 130字
+  有回答: True
+  回答: 1+1ç­äº2ã
+
+--- 推理内容前200字 ---
+  ç¨æ·é®1+1ç­äºå ï¼è¿æ¯ä¸ä¸ªéå¸¸ç®åçæ°å­¦é®é¢ãæéè¦ç¨ä¸å¥è¯åç­ï¼ç´æ¥ç»åºç­æ¡2å°±å¯ä»¥äºã

@@ -1,0 +1,13 @@
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"index":0,"delta":{"role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}
+
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"index":0,"delta":{"content":"<think>","role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}
+
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"index":0,"delta":{"content":"The user asks: \"1+1等于几？用一句话回答。\" In Chinese: \"What is 1+1? Answer in one sentence.\" So we need to answer in Chinese, presumably. They want a one-sentence answer: \"1+1等于2。\" That's already a one-sentence answer. That is fine. There's no policy violation. The user is asking for a simple arithmetic answer. There's no problem. Provide the answer in Chinese.\n","role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}
+
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"index":0,"delta":{"content":"</think>","role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}
+
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"index":0,"delta":{"content":"","role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}
+
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"index":0,"delta":{"content":"\n\n1+1等于2。","role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}
+
+data: {"id":"06661ecdc0a2b277fa51a3ba3b95423e","choices":[{"finish_reason":"stop","index":0,"delta":{"role":"assistant"}}],"created":1779887055,"model":"MiniMax-M2.7","object":"chat.completion.chunk","usage":null,"input_sensitive":false,"output_sensitive":false,"input_sensitive_type":0,"output_sensitive_type":0,"output_sensitive_int":0}

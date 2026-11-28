@@ -1,0 +1,60 @@
+=== MiniMax_OpenAI OpenAI 格式分析 ===
+
+--- 第一个 chunk 完整 JSON ---
+{
+  "id": "06661ecdc0a2b277fa51a3ba3b95423e",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1779887055,
+  "model": "MiniMax-M2.7",
+  "object": "chat.completion.chunk",
+  "usage": null,
+  "input_sensitive": false,
+  "output_sensitive": false,
+  "input_sensitive_type": 0,
+  "output_sensitive_type": 0,
+  "output_sensitive_int": 0
+}
+
+--- 最后一个 chunk 完整 JSON ---
+{
+  "id": "06661ecdc0a2b277fa51a3ba3b95423e",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "delta": {
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1779887055,
+  "model": "MiniMax-M2.7",
+  "object": "chat.completion.chunk",
+  "usage": null,
+  "input_sensitive": false,
+  "output_sensitive": false,
+  "input_sensitive_type": 0,
+  "output_sensitive_type": 0,
+  "output_sensitive_int": 0
+}
+
+--- 统计 ---
+  总 chunk 数: 7
+  顶层 keys: ['choices', 'created', 'id', 'input_sensitive', 'input_sensitive_type', 'model', 'object', 'output_sensitive', 'output_sensitive_int', 'output_sensitive_type', 'usage']
+  delta keys: ['content', 'role']
+  finish_reason: stop
+  有 reasoning_content 字段: False
+  有推理文本: False
+  推理长度: 0字
+  有回答: True
+  回答: <think>The user asks: "1+1等于几？用一句话回答。" In Chinese: "What is 1+1? Answer in one sentence." So we need
+
+--- 推理内容前200字 ---
+  

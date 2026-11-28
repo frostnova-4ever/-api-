@@ -1,0 +1,150 @@
+======================================================================
+三组格式对比报告
+======================================================================
+
+======================================================================
+1. MiMo (OpenAI 格式)
+======================================================================
+  chunks: 28
+  顶层 keys: ['choices', 'created', 'id', 'model', 'object', 'usage']
+  delta keys: ['content', 'reasoning_content', 'role', 'tool_calls']
+  finish_reason: None
+  reasoning_content字段: True
+  推理文本: True (130字)
+  回答: 1+1ç­äº2ã
+  第一个chunk:
+  {
+    "id": "cbdbbe95bea14cf1903fc316f443107f",
+    "choices": [
+        {
+            "delta": {
+                "content": "",
+                "role": "assistant",
+                "tool_calls": null,
+                "reasoning_content": null
+            },
+            "finish_reason": null,
+            "index": 0
+        }
+    ],
+    "created": 1779887051,
+    "model": "mimo-v2.5-pro",
+    "object": "chat.completion.chunk"
+}
+
+======================================================================
+2. MiniMax (OpenAI 格式)
+======================================================================
+  chunks: 7
+  顶层 keys: ['choices', 'created', 'id', 'input_sensitive', 'input_sensitive_type', 'model', 'object', 'output_sensitive', 'output_sensitive_int', 'output_sensitive_type', 'usage']
+  delta keys: ['content', 'role']
+  finish_reason: stop
+  reasoning_content字段: False
+  推理文本: False (0字)
+  回答: <think>The user asks: "1+1等于几？用一句话回答。" In Chinese: "What is 1+1? Answer in one sentence." So we need
+  第一个chunk:
+  {
+    "id": "06661ecdc0a2b277fa51a3ba3b95423e",
+    "choices": [
+        {
+            "index": 0,
+            "delta": {
+                "role": "assistant"
+            }
+        }
+    ],
+    "created": 1779887055,
+    "model": "MiniMax-M2.7",
+    "object": "chat.completion.chunk",
+    "usage": null,
+    "input_sensitive": false,
+    "output_sensitive": false,
+    "input_sensitive_type": 0,
+    "output_sensitive_type": 0,
+    "output_sensitive_int": 0
+}
+
+======================================================================
+3. MiniMax (Anthropic 格式)
+======================================================================
+  events: 11
+  event_types: ['content_block_delta', 'content_block_stop', 'content_block_start', 'message_delta', 'message_stop', 'message_start', 'ping']
+  推理文本: True (331字)
+  回答: 
+
+1+1等于2。
+
+======================================================================
+*** 关键对比: MiMo vs MiniMax OpenAI 格式差异 ***
+======================================================================
+
+[1] 顶层 keys 差异:
+  MiMo:    ['choices', 'created', 'id', 'model', 'object', 'usage']
+  MiniMax: ['choices', 'created', 'id', 'input_sensitive', 'input_sensitive_type', 'model', 'object', 'output_sensitive', 'output_sensitive_int', 'output_sensitive_type', 'usage']
+  >> MiniMax 独有: ['input_sensitive', 'input_sensitive_type', 'output_sensitive', 'output_sensitive_int', 'output_sensitive_type']
+  >> 共有: ['choices', 'created', 'id', 'model', 'object', 'usage']
+
+[2] delta keys 差异:
+  MiMo:    ['content', 'reasoning_content', 'role', 'tool_calls']
+  MiniMax: ['content', 'role']
+  >> MiMo 独有: ['reasoning_content', 'tool_calls']
+  >> 共有: ['content', 'role']
+
+[3] finish_reason:
+  MiMo:    None
+  MiniMax: stop
+  >> 不同!
+
+[4] reasoning_content:
+  MiMo:    field=True  text=True
+  MiniMax: field=False  text=False
+  >> [!!] 字段存在性不同!
+
+[5] 回答内容:
+  MiMo:    '1+1ç\xad\x89äº\x8e2ã\x80\x82'
+  MiniMax: '<think>The user asks: "1+1等于几？用一句话回答。" In Chinese: "What is 1+1? Answer in one sentence." So we need'
+
+[6] MiniMax OpenAI 第一个chunk完整结构:
+{
+  "id": "06661ecdc0a2b277fa51a3ba3b95423e",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1779887055,
+  "model": "MiniMax-M2.7",
+  "object": "chat.completion.chunk",
+  "usage": null,
+  "input_sensitive": false,
+  "output_sensitive": false,
+  "input_sensitive_type": 0,
+  "output_sensitive_type": 0,
+  "output_sensitive_int": 0
+}
+
+[7] MiniMax OpenAI 最后一个chunk完整结构:
+{
+  "id": "06661ecdc0a2b277fa51a3ba3b95423e",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "delta": {
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1779887055,
+  "model": "MiniMax-M2.7",
+  "object": "chat.completion.chunk",
+  "usage": null,
+  "input_sensitive": false,
+  "output_sensitive": false,
+  "input_sensitive_type": 0,
+  "output_sensitive_type": 0,
+  "output_sensitive_int": 0
+}

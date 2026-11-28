@@ -1,0 +1,99 @@
+======================================================================
+MiniMax 代理输出 vs MiMo 真实输出 格式验证
+======================================================================
+
+[1] 第一个 chunk 顶层 keys:
+  MiMo:  ['choices', 'created', 'id', 'model', 'object']
+  Proxy: ['choices', 'created', 'id', 'model', 'object']
+  差异:   MiMo独有=[] Proxy独有=[]
+
+[2] 所有 delta keys 并集:
+  MiMo:  ['content', 'reasoning_content', 'role', 'tool_calls']
+  Proxy: ['content', 'reasoning_content', 'role', 'tool_calls']
+  差异:   MiMo独有=[] Proxy独有=[]
+
+[3] 逐 chunk 结构对比:
+  chunk[0] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[1] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[2] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[3] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[4] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[5] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[6] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[7] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(12)', 'object': 'str(21)'}
+  chunk[8] !! DIFFER:
+    MiMo  delta_keys=['content', 'reasoning_content', 'role', 'tool_calls']  schema={'id': 'str(32)', 'choices': "list[dict:['delta', 'finish_reason', 'index']]", 'created': 'int', 'model': 'str(13)', 'object': 'str(21)'}
+    Proxy delta_keys=[]  schema={'id': 'str(32)', 'choices': 'list(0)', 'created': 'int', 'model': 'str(12)', 'object': 'str(21)', 'usage': "dict:['completion_tokens', 'prompt_tokens', 'total_tokens']"}
+  chunk[9] MiMo only (Proxy 已结束)
+
+[4] 尾部 chunks:
+  MiMo 最后chunk:
+  {
+  "id": "161c6812aaa445a7a1322074b7bde529",
+  "choices": [],
+  "created": 1779887275,
+  "model": "mimo-v2.5-pro",
+  "object": "chat.completion.chunk",
+  "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 261,
+    "total_tokens": 294,
+    "completion_tokens_details": {
+      "reasoning_tokens": 24
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  }
+}
+
+  Proxy 最后chunk:
+  {
+  "id": "aaf281106598450292c8e39d2bdfb6ae",
+  "choices": [],
+  "created": 1779887276,
+  "model": "MiniMax-M2.7",
+  "object": "chat.completion.chunk",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 51,
+    "total_tokens": 163
+  }
+}
+
+[5] usage chunk:
+  MiMo:  {
+  "completion_tokens": 33,
+  "prompt_tokens": 261,
+  "total_tokens": 294,
+  "completion_tokens_details": {
+    "reasoning_tokens": 24
+  },
+  "prompt_tokens_details": {
+    "cached_tokens": 256
+  }
+}
+  Proxy: {
+  "completion_tokens": 112,
+  "prompt_tokens": 51,
+  "total_tokens": 163
+}
+
+======================================================================
+结论: 格式有差异，见上方标记

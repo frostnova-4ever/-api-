@@ -1,0 +1,23 @@
+=== MiniMax_Anthropic Anthropic 格式分析 ===
+
+--- 事件序列 ---
+  event: message_start  data_keys: ['type', 'message']
+  event: ping  data_keys: ['type']
+  event: content_block_start  data_keys: ['type', 'index', 'content_block']
+  event: content_block_delta  data_keys: ['type', 'index', 'delta']
+  event: content_block_delta  data_keys: ['type', 'index', 'delta']
+  event: content_block_stop  data_keys: ['type', 'index']
+  event: content_block_start  data_keys: ['type', 'index', 'content_block']
+  event: content_block_delta  data_keys: ['type', 'index', 'delta']
+  event: content_block_stop  data_keys: ['type', 'index']
+  event: message_delta  data_keys: ['type', 'delta', 'usage']
+  event: message_stop  data_keys: ['type']
+
+--- 统计 ---
+  事件类型序列: ['message_start', 'ping', 'content_block_start', 'content_block_delta', 'content_block_delta', 'content_block_stop', 'content_block_start', 'content_block_delta', 'content_block_stop', 'message_delta', 'message_stop']
+  有推理: True
+  推理长度: 331字
+  有回答: True
+  回答: 
+
+1+1等于2。

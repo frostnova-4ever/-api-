@@ -1,0 +1,19 @@
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": "", "role": "assistant", "tool_calls": null, "reasoning_content": null}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": null, "role": null, "tool_calls": null, "reasoning_content": "The user"}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": null, "role": null, "tool_calls": null, "reasoning_content": " asks in Chinese: \"1+1等于几？用一句话回答。\" Which translates to: \"What is 1+1? Answer in one sentence.\" So we should respond with a"}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": null, "role": null, "tool_calls": null, "reasoning_content": " one-sentence answer, presumably \"1+1等于2。\" in Chinese. That's a single sentence. Should be straightforward"}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": null, "role": null, "tool_calls": null, "reasoning_content": ". No disallowed content. Should comply. Possibly also could include extra details, but it's \"in one sentence\". So answer exactly one sentence.\n"}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": null, "role": null, "tool_calls": null, "reasoning_content": "\nThus produce: \"1+1等于2。\""}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": "1+1等于2。", "role": null, "tool_calls": null, "reasoning_content": null}, "finish_reason": null}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [{"index": 0, "delta": {"content": null, "role": null, "tool_calls": null, "reasoning_content": null}, "finish_reason": "stop"}], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk"}
+
+data: {"id": "aaf281106598450292c8e39d2bdfb6ae", "choices": [], "created": 1779887276, "model": "MiniMax-M2.7", "object": "chat.completion.chunk", "usage": {"completion_tokens": 112, "prompt_tokens": 51, "total_tokens": 163}}
+
+data: [DONE]

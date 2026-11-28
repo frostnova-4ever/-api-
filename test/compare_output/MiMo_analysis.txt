@@ -1,0 +1,146 @@
+=== MiMo 事件分析 ===
+
+事件序列:
+  [0] ---
+  [1] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [2] ---
+  [3] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [4] ---
+  [5] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [6] ---
+  [7] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [8] ---
+  [9] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [10] ---
+  [11] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [12] ---
+  [13] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [14] ---
+  [15] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [16] ---
+  [17] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [18] ---
+  [19] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [20] ---
+  [21] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [22] ---
+  [23] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [24] ---
+  [25] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [26] ---
+  [27] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [28] ---
+  [29] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [30] ---
+  [31] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [32] ---
+  [33] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [34] ---
+  [35] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [36] ---
+  [37] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [38] ---
+  [39] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [40] ---
+  [41] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [42] ---
+  [43] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [44] ---
+  [45] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [46] ---
+  [47] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [48] ---
+  [49] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [50] ---
+  [51] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [52] ---
+  [53] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [54] ---
+  [55] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [56] ---
+  [57] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [58] ---
+  [59] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [60] ---
+  [61] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [62] ---
+  [63] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [64] ---
+  [65] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [66] ---
+  [67] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [68] ---
+  [69] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [70] ---
+  [71] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [72] ---
+  [73] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [74] ---
+  [75] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [76] ---
+  [77] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [78] ---
+  [79] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [80] ---
+  [81] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [82] ---
+  [83] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [84] ---
+  [85] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [86] ---
+  [87] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [88] ---
+  [89] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [90] ---
+  [91] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [92] ---
+  [93] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [94] ---
+  [95] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [96] ---
+  [97] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [98] ---
+  [99] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [100] ---
+  [101] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [102] ---
+  [103] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [104] ---
+  [105] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [106] ---
+  [107] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [108] ---
+  [109] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [110] ---
+  [111] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [112] ---
+  [113] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [114] ---
+  [115] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [116] ---
+  [117] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [118] ---
+  [119] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [120] ---
+  [121] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [122] ---
+  [123] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [124] ---
+  [125] data: (keys=['id', 'choices', 'created', 'model', 'object'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=None ** HAS reasoning_content **)
+  [126] ---
+  [127] data: (keys=['id', 'choices', 'created', 'model', 'object', 'usage'] delta_keys=['content', 'role', 'tool_calls', 'reasoning_content'] finish=stop ** HAS reasoning_content **)
+  [128] ---
+  [129] data: (keys=['id', 'choices', 'created', 'model', 'object', 'usage'] delta_keys=[] finish=None)
+  [130] ---
+  [131] RAW: data: [DONE]
+  [132] ---
+
+推理内容 (thinking/reasoning_content):
+  å¯ï¼ç¨æ·é®äºä¸ä¸ªç®åçæ°å­¦é®é¢ï¼è¦æ±ç¨ä¸å¥è¯åç­ãè¿ä¸ªé®é¢éå¸¸ç´æ¥ï¼åªéè¦ç»åºæ­£ç¡®ç­æ¡å°±å¯ä»¥ãç¨æ·å¯è½æ¯å¨æµè¯æçåºæ¬è®¡ç®è½åï¼æèåªæ¯éå£ä¸é®ã
+
+1+1å¨æ°å­¦ä¸­ç¡®å®ç­äº2ï¼è¿æ¯ä¸ä¸ªå¬è®¤çäºå®ãè½ç¶å¨æäºç¹æ®è¯­å¢ä¸å¯è½æå¶ä»è§£éï¼ä½ç¨æ·æ²¡ææä¾æ´å¤èæ¯ä¿¡æ¯ï¼æä»¥åºè¯¥æç§æ åæ°å­¦é»è¾æ¥åç­ã
+
+æ³å°äºå¯ä»¥ç¨ç®æ´æäºçæ¹å¼åç­ï¼ç´æ¥è¯´â1+1ç­äº2â
+
+回答内容:
+  1+1ç­äº2ã

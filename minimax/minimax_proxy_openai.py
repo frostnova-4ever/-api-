@@ -9,9 +9,10 @@ IDE → localhost:7081/v1/chat/completions → MiniMax API
                                 reasoning_content (thinking)
                                 content (answer)
 """
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import HTTPServer, BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import sys
 import time
 import uuid
 from datetime import datetime
@@ -45,45 +46,80 @@ class ThinkingParser:
     def __init__(self):
         self.state = "NORMAL"
         self.buf = ""  # 缓冲区，用于跨 chunk 匹配标记
+        self.thinking_outputted = False  # 当前 thinking 块是否已输出过内容
     
     def feed(self, content):
         """输入一段 content，返回 [(type, text), ...] 列表"""
         self.buf += content
         results = []
-        
+
+        def find_marker_prefix(buf, marker):
+            """检查 buf 末尾的后缀是否是 marker 的前缀，返回需要保留的字符数"""
+            # 检查 buf 的所有可能后缀（从最长到最短）
+            for suffix_len in range(min(len(buf), len(marker)), 0, -1):
+                suffix = buf[-suffix_len:]
+                # 检查这个后缀是否是 marker 的前缀
+                if marker.startswith(suffix):
+                    return suffix_len
+            return 0
+
         while self.buf:
             if self.state == "NORMAL":
-                # 查找💭标记
+                # 查找标记开始
                 idx = self.buf.find(THINK_START)
                 if idx == -1:
-                    # 整个缓冲区都是普通文本（但保留末尾可能是不完整的💭）
-                    # THINK_START 是单字符 U+1F4AD, 不可能跨 chunk 分割
-                    results.append(("text", self.buf))
-                    self.buf = ""
+                    # 未找到完整标记 - 检查末尾是否有标记前缀
+                    keep = find_marker_prefix(self.buf, THINK_START)
+                    if keep > 0:
+                        # 末尾有标记前缀，保留前缀等待下个 chunk
+                        if len(self.buf) > keep:
+                            results.append(("text", self.buf[:-keep]))
+                            self.buf = self.buf[-keep:]
+                        break
+                    else:
+                        # 末尾没有标记前缀，输出全部文本
+                        results.append(("text", self.buf))
+                        self.buf = ""
                 else:
-                    # 💭之前的普通文本
+                    # 找到标记 - 输出之前的普通文本
                     if idx > 0:
                         results.append(("text", self.buf[:idx]))
                     self.buf = self.buf[idx + len(THINK_START):]
                     self.state = "THINKING"
-            
+                    self.thinking_outputted = False  # 进入新的 thinking 块
+
             elif self.state == "THINKING":
-                # 查找🎤标记
+                # 查找标记结束
                 idx = self.buf.find(THINK_END)
                 if idx == -1:
-                    # 整个缓冲区都是thinking文本
-                    results.append(("thinking", self.buf))
-                    self.buf = ""
+                    # 未找到完整结束标记 - 检查末尾是否有标记前缀
+                    keep = find_marker_prefix(self.buf, THINK_END)
+                    if keep > 0:
+                        # 末尾有标记前缀，保留前缀等待下个 chunk
+                        if len(self.buf) > keep:
+                            results.append(("thinking", self.buf[:-keep]))
+                            self.thinking_outputted = True
+                            self.buf = self.buf[-keep:]
+                        break
+                    else:
+                        # 末尾没有标记前缀，输出全部 thinking 文本
+                        results.append(("thinking", self.buf))
+                        self.thinking_outputted = True
+                        self.buf = ""
                 else:
-                    # 🎤之前的thinking文本
+                    # 标记结束之前的 thinking 文本
                     if idx > 0:
                         results.append(("thinking", self.buf[:idx]))
+                        self.thinking_outputted = True
+                    elif not self.thinking_outputted:
+                        # 空 thinking 块 - 输出空 thinking
+                        results.append(("thinking", ""))
                     self.buf = self.buf[idx + len(THINK_END):]
                     self.state = "NORMAL"
-                    # 跳过💭和🎤后面的换行
+                    # 跳过标记后面的换行
                     if self.buf.startswith("\n"):
                         self.buf = self.buf[1:]
-        
+
         return results
     
     def flush(self):
@@ -116,6 +152,32 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
             body_bytes = self.rfile.read(cl)
             body_data = json.loads(body_bytes)
 
+            # 1.1 强制开启思考：添加 thinking 参数 + 用户消息触发词
+            # MiniMax API 只支持 adaptive 和 disabled，不支持 enabled
+            if "thinking" not in body_data:
+                body_data["thinking"] = {"type": "adaptive"}
+            
+            # 在最后一条用户消息前添加思考触发词
+            messages = body_data.get("messages", [])
+            THINK_TRIGGER = "Please think step by step before answering. "
+            
+            # 找到最后一条用户消息并添加触发词
+            for i in range(len(messages) - 1, -1, -1):
+                if messages[i].get("role") == "user":
+                    original_content = messages[i].get("content", "")
+                    # 如果是字符串，直接添加前缀
+                    if isinstance(original_content, str):
+                        messages[i]["content"] = THINK_TRIGGER + original_content
+                    # 如果是列表（多模态），在第一个 text 类型前添加
+                    elif isinstance(original_content, list):
+                        for part in original_content:
+                            if part.get("type") == "text":
+                                part["text"] = THINK_TRIGGER + part.get("text", "")
+                                break
+                    break
+            
+            body_data["messages"] = messages
+
             with open(os.path.join(LOG_DIR, "req_{}.json".format(ts)), "w", encoding="utf-8") as f:
                 json.dump(body_data, f, indent=2, ensure_ascii=False)
 
@@ -124,17 +186,35 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
             print("[{}] msg={} model={}".format(
                 datetime.now().strftime("%H:%M:%S"), msg_count, model))
 
-            # 2. 转发到 MiniMax OpenAI API
-            resp = requests.post(
-                "{}/chat/completions".format(OPENAI_API_BASE),
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": "Bearer {}".format(API_KEY),
-                },
-                json=body_data,
-                timeout=(60, 180),
-                stream=True,
-            )
+            # 2. 转发到 MiniMax OpenAI API（带 SSL 重试）
+            max_retries = 3
+            for retry in range(max_retries):
+                try:
+                    resp = requests.post(
+                        "{}/chat/completions".format(OPENAI_API_BASE),
+                        headers={
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer {}".format(API_KEY),
+                        },
+                        json=body_data,
+                        timeout=(60, 180),
+                        stream=True,
+                    )
+                    break  # 成功则跳出重试循环
+                except requests.exceptions.SSLError as e:
+                    if retry < max_retries - 1:
+                        print("  SSL 错误，重试 {}...".format(retry + 1))
+                        time.sleep(1)  # 等待 1 秒后重试
+                        continue
+                    else:
+                        # 最后一次重试仍失败，返回错误
+                        error_msg = "SSL 错误: {}".format(str(e))
+                        print("  " + error_msg)
+                        self.send_response(500)
+                        self.send_header("Content-Type", "application/json")
+                        self.end_headers()
+                        self.wfile.write(json.dumps({"error": error_msg}).encode())
+                        return
 
             if resp.status_code != 200:
                 error_body = resp.content
@@ -160,9 +240,29 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
             total_prompt_tokens = 0
             total_completion_tokens = 0
             has_tool_calls = False  # 是否包含工具调用
+            thinking_started = False  # 是否已输出 💭 前缀
+
+            def print_thinking(text):
+                """终端实时打印思考内容，首次输出 💭 前缀"""
+                nonlocal thinking_started
+                # 首次输出时去掉开头的空白/换行（上游常在 💭 后紧跟 \n）
+                if not thinking_started:
+                    text = text.lstrip()
+                    if not text:
+                        return
+                    sys.stdout.write("\033[36m💭 \033[0m")
+                    thinking_started = True
+                sys.stdout.write("\033[36m{}\033[0m".format(text))
+                sys.stdout.flush()
+
+            connection_aborted = False  # 连接中断标志
 
             def emit_chunk(delta, finish_reason=None, usage=None):
-                """发送 MiMo 风格 OpenAI chunk"""
+                """发送 MiMo 风格 OpenAI chunk，处理连接中断"""
+                nonlocal connection_aborted
+                if connection_aborted:
+                    return  # 连接已中断，不再发送
+
                 chunk = {
                     "id": req_id,
                     "choices": [{
@@ -178,8 +278,14 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
                     chunk["usage"] = usage
                 line = "data: " + json.dumps(chunk, ensure_ascii=False)
                 output_lines.append(line)
-                self.wfile.write((line + "\n\n").encode("utf-8"))
-                self.wfile.flush()
+                try:
+                    self.wfile.write((line + "\n\n").encode("utf-8"))
+                    self.wfile.flush()
+                except (ConnectionAbortedError, BrokenPipeError):
+                    # 客户端提前关闭连接，标记中断并优雅退出
+                    connection_aborted = True
+                    print("  连接中断，停止发送")
+                    return
 
             # 首个 chunk: role
             emit_chunk({
@@ -192,10 +298,14 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
             # 逐行解析上游 SSE
             buf = b""
             for chunk in resp.iter_content(chunk_size=1):
+                if connection_aborted:
+                    break  # 连接已中断，停止处理
                 if not chunk:
                     continue
                 buf += chunk
                 while b"\n" in buf:
+                    if connection_aborted:
+                        break  # 连接已中断，停止处理
                     line_bytes, buf = buf.split(b"\n", 1)
                     line = line_bytes.decode("utf-8", errors="replace").strip()
                     
@@ -245,7 +355,47 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
                         })
                         continue
 
-                    # 处理 finish chunk（使用上游的 finish_reason，不硬编码）
+                    # 先处理 content 和 reasoning_content（如果存在）
+                    if content or reasoning_content:
+                        # 处理 reasoning_content（直接透传）
+                        if reasoning_content:
+                            print_thinking(reasoning_content)  # 终端打印思考
+                            emit_chunk({
+                                "content": None,
+                                "role": None,
+                                "tool_calls": None,
+                                "reasoning_content": reasoning_content,
+                            })
+                            # 如果上游已提供 reasoning_content，则 content 中不应再有 thinking 标记
+                            # 直接输出 content 作为普通文本，避免推理内容重复
+                            if content:
+                                emit_chunk({
+                                    "content": content,
+                                    "role": None,
+                                    "tool_calls": None,
+                                    "reasoning_content": None,
+                                })
+                        # 解析 thinking block（处理 content 中的💭...🎤标记）
+                        elif content:
+                            segments = parser.feed(content)
+                            for seg_type, seg_text in segments:
+                                if seg_type == "thinking":
+                                    print_thinking(seg_text)  # 终端打印思考
+                                    emit_chunk({
+                                        "content": None,
+                                        "role": None,
+                                        "tool_calls": None,
+                                        "reasoning_content": seg_text,
+                                    })
+                                elif seg_type == "text":
+                                    emit_chunk({
+                                        "content": seg_text,
+                                        "role": None,
+                                        "tool_calls": None,
+                                        "reasoning_content": None,
+                                    })
+
+                    # 处理 finish chunk（在处理完content后）
                     if finish_reason:
                         emit_chunk({
                             "content": None,
@@ -254,7 +404,7 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
                             "reasoning_content": None,
                         }, finish_reason=finish_reason)
 
-                        # usage chunk (choices 为空)
+                        # 发送 usage chunk（在 finish 之后）
                         usage_chunk = {
                             "id": req_id,
                             "choices": [],
@@ -271,44 +421,12 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
                         output_lines.append(usage_line)
                         self.wfile.write((usage_line + "\n\n").encode("utf-8"))
                         self.wfile.flush()
-                        continue
-
-                    # content 和 reasoning_content 都为空则跳过
-                    if not content and not reasoning_content:
-                        continue
-
-                    # 处理 reasoning_content（直接透传）
-                    if reasoning_content:
-                        emit_chunk({
-                            "content": None,
-                            "role": None,
-                            "tool_calls": None,
-                            "reasoning_content": reasoning_content,
-                        })
-
-                    # 解析 thinking block（处理 content 中的💭...🎤标记）
-                    if content:
-                        segments = parser.feed(content)
-                        for seg_type, seg_text in segments:
-                            if seg_type == "thinking":
-                                emit_chunk({
-                                    "content": None,
-                                    "role": None,
-                                    "tool_calls": None,
-                                    "reasoning_content": seg_text,
-                                })
-                            elif seg_type == "text":
-                                emit_chunk({
-                                    "content": seg_text,
-                                    "role": None,
-                                    "tool_calls": None,
-                                    "reasoning_content": None,
-                                })
 
             # 刷出 parser 缓冲
             remaining = parser.flush()
             for seg_type, seg_text in remaining:
                 if seg_type == "thinking":
+                    print_thinking(seg_text)  # 终端打印思考
                     emit_chunk({
                         "content": None,
                         "role": None,
@@ -338,6 +456,10 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
             with open(os.path.join(LOG_DIR, "openai_output_{}.txt".format(ts)), "w", encoding="utf-8") as f:
                 f.write("\n".join(output_lines))
 
+            # 思考结束后换行，避免与后续日志混在一起
+            if thinking_started:
+                sys.stdout.write("\n")
+                sys.stdout.flush()
             print("  done, {} chunks".format(len(output_lines)))
 
         except Exception as e:
@@ -360,7 +482,7 @@ class MiniMaxOpenAIHandler(BaseHTTPRequestHandler):
 
 def run_server():
     server_address = ("127.0.0.1", PROXY_PORT)
-    httpd = HTTPServer(server_address, MiniMaxOpenAIHandler)
+    httpd = ThreadingHTTPServer(server_address, MiniMaxOpenAIHandler)
 
     print("=" * 60)
     print("MiniMax OpenAI 格式代理 (thinking 拆分)")
